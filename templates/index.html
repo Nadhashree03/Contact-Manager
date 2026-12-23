@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Contact Manager</h1>
+
+    <h2>Add New Contact</h2>
+
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Enter Name" required>
+
+        <input type="text" name="phone" placeholder="Enter Phone" required>
+
+        <input type="email" name="email" placeholder="Enter Email" required>
+
+        <button type="submit">Add Contact</button>
+    </form>
+
+    <hr>
+
+    <h2>Search Contact</h2>
+
+    <form action="/search" method="GET">
+        <input type="text" name="name" placeholder="Search by Name">
+        <button type="submit">Search</button>
+    </form>
+
+    <a href="/">Show All Contacts</a>
+
+    <hr>
+
+    <h2>Contact List</h2>
+
+    {% for contact in contacts %}
+
+    <div class="contact">
+
+        <b>Name:</b> {{ contact.name }} <br>
+        <b>Phone:</b> {{ contact.phone }} <br>
+        <b>Email:</b> {{ contact.email }} <br><br>
+
+        <a href="/delete/{{ loop.index0 }}">Delete</a>
+
+    </div>
+
+    {% else %}
+
+    <p>No contacts available.</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
