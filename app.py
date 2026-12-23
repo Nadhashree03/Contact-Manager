@@ -1,4 +1,3 @@
-
 from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
@@ -14,6 +13,9 @@ def add_contact():
     name = request.form['name']
     phone = request.form['phone']
     email = request.form['email']
+
+    if not phone.isdigit() or len(phone) != 10:
+        return "Invalid phone number! Enter a 10-digit number."
 
     contact = {
         'name': name,
